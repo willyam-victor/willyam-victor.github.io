@@ -31,17 +31,29 @@ test('a página inicial leva aos dez projetos e tem as imagens de todos', async 
   expect(partidas).toEqual([])
 })
 
-test('escolher um problema mostra a ferramenta e leva até ela', async ({ page }) => {
+test('a história muda de desenho a cada passo e leva às dez ferramentas', async ({ page }) => {
   await page.goto('/')
-  for (const p of projetos) await expect(page.getByRole('button', { name: p.problema })).toBeVisible()
-  const linha = page.getByRole('button', { name: 'O banco não bate certo com as faturas' })
-  await linha.scrollIntoViewIfNeeded()
-  await linha.click()
-  await expect(linha).toHaveAttribute('aria-expanded', 'true')
-  await expect(linha).toBeInViewport()
-  await expect(page.getByRole('link', { name: /^Abrir a ferramenta/ })).toHaveCount(1)
-  await page.getByRole('link', { name: 'Abrir a ferramenta: Conciliação bancária' }).click()
+  await expect(page.locator('.moldura .viva')).toHaveCount(0)
+  await page.getByRole('link', { name: 'Seguir uma encomenda' }).click()
+  await expect(page.locator('.marcas [aria-current]')).toHaveAttribute('aria-label', /^Passo 1:/)
+  for (const p of projetos) await expect(page.locator(`#passo-${p.slug}`).getByRole('link', { name: `Abrir ${p.nome}`, exact: true })).toHaveAttribute('href', `/projetos/${p.slug}/`)
+  await page.getByRole('link', { name: /^Passo 8:/ }).click()
+  await expect(page.locator('.marcas [aria-current]')).toHaveAttribute('aria-label', /^Passo 8:/)
+  await expect(page.locator('.moldura .viva')).toHaveCount(1)
+  await page.getByRole('link', { name: 'Abrir Conciliação bancária' }).click()
   await expect(page).toHaveURL(/\/projetos\/conciliacao\/$/)
+})
+
+test('quem salta para o fim e volta a subir encontra o último passo', async ({ page }) => {
+  await page.goto('/#projetos')
+  await expect(page.locator('.marcas a').last()).toHaveAttribute('aria-current', 'step')
+})
+
+test('com movimento reduzido a história continua completa', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#passo-rotas')
+  await expect(page.locator('.marcas [aria-current]')).toHaveAttribute('aria-label', /^Passo 6:/)
+  await expect(page.locator('.moldura .viva')).toContainText('Figueira da Foz')
 })
 
 test('a conta das vendas reage aos controlos pelo teclado', async ({ page }) => {

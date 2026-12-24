@@ -4,12 +4,11 @@ import '../estilo/base.css'
 import './inicio.css'
 import { perfil } from '../dados/perfil'
 import { competencias, percurso, ultimaFuncao } from '../dados/percurso'
-import { projetos, type Area } from '../dados/projetos'
 import { Conta } from './Conta'
-import { Problemas } from './Problemas'
+import { Ferramentas } from './Ferramentas'
+import { Historia } from './Historia'
 
 const anos = [2021, 2022, 2023, 2024, 2025, 2026]
-const areas: Area[] = ['Dados', 'Gestão e processos', 'Finanças', 'Operações']
 
 function Inicio() {
   // Quem vem de um projeto por /#percurso chega antes de a secção existir: o salto é feito aqui.
@@ -23,51 +22,22 @@ function Inicio() {
   ].filter((x) => !!x)
   return (
     <>
-      <header className="in-abertura">
-        <div className="largura">
-          <div className="in-nome">
-            <h1>{perfil.nome}</h1>
-            <nav aria-label="Principal">
-              <a href="#projetos">Projetos</a>
-              <a href="#percurso">Percurso</a>
-              <a href="#contacto">Contacto</a>
-            </nav>
-          </div>
-          <p className="in-funcao">Analista de dados. Construo ferramentas internas que poupam trabalho manual às equipas.</p>
-          <section aria-labelledby="t-problemas">
-            <h2 id="t-problemas">Que problema tem a sua empresa?</h2>
-            <Problemas />
-          </section>
-        </div>
-      </header>
-
       <main>
+        <Historia />
+
         <section className="largura in-explica" aria-labelledby="t-conta">
           <div>
-            <h2 id="t-conta">As vendas mudaram. Porquê?</h2>
-            <p>Mexa nos valores e veja o que cada um pesou no resultado. É a mesma conta que a ferramenta de <a href="/projetos/vendas/">análise de vendas</a> faz com 505 mil registos.</p>
+            <h2 id="t-conta">Descubra a causa</h2>
+            <p>Mexa nos valores e veja o que cada um pesou nas vendas. É a mesma conta que a ferramenta de <a href="/projetos/vendas/">análise de vendas</a> faz com 505 mil registos.</p>
           </div>
           <Conta />
         </section>
 
         <section className="in-indice" id="projetos" aria-labelledby="t-projetos">
           <div className="largura">
-            <h2 id="t-projetos">Dez projetos para experimentar</h2>
+            <h2 id="t-projetos">As dez ferramentas, prontas a usar</h2>
             <p>Funcionam no navegador, sem registo e com dados fictícios. Cada página explica as decisões técnicas e os limites.</p>
-            {areas.map((area) => (
-              <section key={area} aria-labelledby={`a-${area}`}>
-                <h3 id={`a-${area}`}>{area}</h3>
-                <ul>
-                  {projetos.filter((p) => p.area === area).map((p) => (
-                    <li key={p.slug}>
-                      <h4><a href={`/projetos/${p.slug}/`}>{p.nome}</a></h4>
-                      <p>{p.resumo}</p>
-                      <p className="in-tecnica">{p.ferramenta}</p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+            <Ferramentas />
           </div>
         </section>
 
@@ -101,7 +71,12 @@ function Inicio() {
         <div className="largura">
           <h2>Procuro trabalho em Portugal</h2>
           <p>Nas áreas administrativa, operacional, de dados e de tecnologia. Figueira da Foz, Coimbra, Porto e Lisboa, com disponibilidade para mudar de cidade.</p>
-          <div className="in-contactos">{contactos.map((c) => <a key={c.nome} href={c.href}>{c.nome}</a>)}</div>
+          <div className="in-contactos">{contactos.map((c) => <a className="bt-claro" key={c.nome} href={c.href}>{c.nome}</a>)}</div>
+        </div>
+        <svg className="in-fios" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {Array.from({ length: 21 }, (_, i) => <line key={i} x1="0" x2="100" y1={2 + i * 4.8} y2={2 + i * 4.8} vectorEffect="non-scaling-stroke" stroke={i === 9 ? '#ffb84d' : '#4d8493'} strokeWidth={i === 9 ? 4 : 1.1} />)}
+        </svg>
+        <div className="largura">
           <p className="in-codigo"><a href={perfil.repositorio}>Código deste site</a></p>
         </div>
       </footer>

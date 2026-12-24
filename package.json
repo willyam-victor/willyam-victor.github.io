@@ -9,6 +9,7 @@
   "dependencies": {
     "@duckdb/duckdb-wasm": "^1.33.1-dev57.0",
     "@electric-sql/pglite": "^0.6.4",
+    "@fontsource-variable/mona-sans": "^5.3.1",
     "@fontsource-variable/public-sans": "^5.3.1",
     "@observablehq/plot": "^0.6.19",
     "@xyflow/react": "^13.1.0",
